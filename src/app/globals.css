@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --crimson: #D6001C;
+  --border-hairline: rgba(214, 0, 28, 0.24);
+  --border-strong: rgba(214, 0, 28, 0.52);
+  --surface-tint: rgba(214, 0, 28, 0.055);
+  --surface-hover: rgba(214, 0, 28, 0.1);
+  --dock-bg: rgba(245, 246, 248, 0.74);
+  --tooltip-bg: rgba(245, 246, 248, 0.96);
+  --selection-bg: rgba(214, 0, 28, 0.16);
+}
+
+[data-theme="black"] {
+  --border-hairline: rgba(214, 0, 28, 0.3);
+  --border-strong: rgba(214, 0, 28, 0.58);
+  --surface-tint: rgba(214, 0, 28, 0.09);
+  --surface-hover: rgba(214, 0, 28, 0.16);
+  --dock-bg: rgba(9, 9, 11, 0.78);
+  --tooltip-bg: rgba(9, 9, 11, 0.96);
+  --selection-bg: rgba(214, 0, 28, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  color: var(--crimson);
+  background-color: #ECEFF3;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--crimson);
+}
+
+/* Brushed metallic silver base texture */
+.silver-brushed-bg {
+  background-color: #ECEFF3;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.18) 1px,
+      rgba(205, 212, 220, 0.08) 1px,
+      rgba(205, 212, 220, 0.08) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    radial-gradient(
+      ellipse 85% 55% at 50% 0%,
+      rgba(255, 255, 255, 0.7) 0%,
+      transparent 70%
+    ),
+    linear-gradient(160deg, #F5F6F8 0%, #EAEDF1 48%, #DFE3E8 100%);
+}
+
+/* "Shake the Can" Easter egg vibration */
+@keyframes can-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    transform: translate3d(-7px, -4px, 0) rotate(-1.1deg);
+  }
+  20% {
+    transform: translate3d(7px, 4px, 0) rotate(1.1deg);
+  }
+  30% {
+    transform: translate3d(-9px, 3px, 0) rotate(-1.3deg);
+  }
+  40% {
+    transform: translate3d(8px, -5px, 0) rotate(1.2deg);
+  }
+  50% {
+    transform: translate3d(-7px, 5px, 0) rotate(-1deg);
+  }
+  60% {
+    transform: translate3d(6px, -3px, 0) rotate(0.9deg);
+  }
+  70% {
+    transform: translate3d(-5px, 2px, 0) rotate(-0.7deg);
+  }
+  80% {
+    transform: translate3d(4px, -2px, 0) rotate(0.5deg);
+  }
+  90% {
+    transform: translate3d(-2px, 1px, 0) rotate(-0.25deg);
+  }
+}
+
+.animate-can-shake {
+  animation: can-shake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
