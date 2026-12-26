@@ -22,6 +22,7 @@ export type SocialPlatform =
   | "gmail"
   | "x"
   | "linkedin"
+  | "github"
   | "medium"
   | "spotify"
   | "instagram";
@@ -154,6 +155,12 @@ export const PORTFOLIO_DATA = {
         name: "LinkedIn",
         handle: "in/vedika-kedar-b18358447",
         href: "https://www.linkedin.com/in/vedika-kedar-b18358447/",
+      },
+      {
+        id: "github",
+        name: "GitHub",
+        handle: "@vedikadotcom",
+        href: "https://github.com/vedikadotcom",
       },
       {
         id: "medium",
